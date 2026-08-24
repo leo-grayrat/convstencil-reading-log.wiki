@@ -1,10 +1,5 @@
 ﻿# Baseline内核实现
 
-<cite>
-**本文引用的文件**
-- [benchmark.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
-- [wmma_probe.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu)
-</cite>
 
 ## 目录
 1. [简介](#简介)

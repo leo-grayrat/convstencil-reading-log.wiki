@@ -1,14 +1,5 @@
 ﻿# ConvStencil算法原理
 
-<cite>
-**本文引用的文件**
-- [translation/ConvStencil_中文精细翻译.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
-- [experiments/no-overlap-vs-dual-tessellation/README.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md)
-- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
-- [demos/convstencil_fig1_fig2_explainer_v3.html](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/demos/convstencil_fig1_fig2_explainer_v3.html)
-</cite>
 
 ## 目录
 1. [引言](#引言)

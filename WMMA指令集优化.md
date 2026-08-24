@@ -1,14 +1,5 @@
 ﻿# WMMA指令集优化
 
-<cite>
-**本文引用的文件**
-- [wmma_probe.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu)
-- [benchmark.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
-- [benchmark_k8.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
-- [README.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md)
-- [REPORT.md（RTX 5060 固定规模）](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
-- [REPORT.md（k=8 固定规模）](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md)
-</cite>
 
 ## 目录
 1. [简介](#简介)
