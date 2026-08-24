@@ -1,13 +1,13 @@
-# ConvStencil算法原理
+﻿# ConvStencil算法原理
 
 <cite>
 **本文引用的文件**
-- [translation/ConvStencil_中文精细翻译.md](file://translation/ConvStencil_中文精细翻译.md)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
-- [experiments/no-overlap-vs-dual-tessellation/README.md](file://experiments/no-overlap-vs-dual-tessellation/README.md)
-- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
-- [demos/convstencil_fig1_fig2_explainer_v3.html](file://demos/convstencil_fig1_fig2_explainer_v3.html)
+- [translation/ConvStencil_中文精细翻译.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
+- [experiments/no-overlap-vs-dual-tessellation/README.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md)
+- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
+- [demos/convstencil_fig1_fig2_explainer_v3.html](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/demos/convstencil_fig1_fig2_explainer_v3.html)
 </cite>
 
 ## 目录
@@ -49,16 +49,16 @@ B -.-> D
 ```
 
 图表来源
-- [translation/ConvStencil_中文精细翻译.md:1-120](file://translation/ConvStencil_中文精细翻译.md#L1-L120)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:1-120](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L1-L120)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu:60-120](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L60-L120)
-- [experiments/no-overlap-vs-dual-tessellation/README.md:1-102](file://experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
-- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:1-55](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
-- [demos/convstencil_fig1_fig2_explainer_v3.html:1-200](file://demos/convstencil_fig1_fig2_explainer_v3.html#L1-L200)
+- [translation/ConvStencil_中文精细翻译.md:1-120](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L1-L120)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:1-120](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L1-L120)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu:60-120](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L60-L120)
+- [experiments/no-overlap-vs-dual-tessellation/README.md:1-102](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
+- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:1-55](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
+- [demos/convstencil_fig1_fig2_explainer_v3.html:1-200](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/demos/convstencil_fig1_fig2_explainer_v3.html#L1-L200)
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:25-84](file://translation/ConvStencil_中文精细翻译.md#L25-L84)
-- [experiments/no-overlap-vs-dual-tessellation/README.md:1-102](file://experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
+- [translation/ConvStencil_中文精细翻译.md:25-84](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L25-L84)
+- [experiments/no-overlap-vs-dual-tessellation/README.md:1-102](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
 
 ## 核心组件
 - 数据重排：stencil2row，避免 im2row 的全量窗口复制；
@@ -69,8 +69,8 @@ B -.-> D
 - WMMA 路径：FP64 8×8×4 矩阵乘加序列，按块组织线程与 warp。
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:166-175](file://translation/ConvStencil_中文精细翻译.md#L166-L175)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:23-54](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L23-L54)
+- [translation/ConvStencil_中文精细翻译.md:166-175](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L166-L175)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:23-54](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L23-L54)
 
 ## 架构总览
 ConvStencil 的整体流程可以概括为：从全局内存读取原始输入 → 在共享内存中按 stencil2row 规则组织小块 → 加载预计算的权重片段 → 以 WMMA 进行两次互补的矩阵乘累加 → 写回输出。
@@ -97,8 +97,8 @@ Kernel->>Mem : 写回输出块
 ```
 
 图表来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
-- [translation/ConvStencil_中文精细翻译.md:225-423](file://translation/ConvStencil_中文精细翻译.md#L225-L423)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [translation/ConvStencil_中文精细翻译.md:225-423](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L225-L423)
 
 ## 详细组件分析
 
@@ -122,12 +122,12 @@ Merge --> End(["结束"])
 ```
 
 图表来源
-- [translation/ConvStencil_中文精细翻译.md:225-363](file://translation/ConvStencil_中文精细翻译.md#L225-L363)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:75-86](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L75-L86)
+- [translation/ConvStencil_中文精细翻译.md:225-363](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L225-L363)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:75-86](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L75-L86)
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:130-163](file://translation/ConvStencil_中文精细翻译.md#L130-L163)
-- [translation/ConvStencil_中文精细翻译.md:225-363](file://translation/ConvStencil_中文精细翻译.md#L225-L363)
+- [translation/ConvStencil_中文精细翻译.md:130-163](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L130-L163)
+- [translation/ConvStencil_中文精细翻译.md:225-363](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L225-L363)
 
 ### 2) 双重镶嵌（Dual Tessellation）的工作原理
 - 每次计算分为两步：先用 A 与下三角权重计算一部分结果，再用 B 与上三角权重计算另一部分，最后累加得到完整结果；
@@ -156,12 +156,12 @@ DualTessellation --> SharedMemory : "读取输入片段"
 ```
 
 图表来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
-- [translation/ConvStencil_中文精细翻译.md:367-423](file://translation/ConvStencil_中文精细翻译.md#L367-L423)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
+- [translation/ConvStencil_中文精细翻译.md:367-423](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L367-L423)
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:367-423](file://translation/ConvStencil_中文精细翻译.md#L367-L423)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:103-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L103-L141)
+- [translation/ConvStencil_中文精细翻译.md:367-423](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L367-L423)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:103-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L103-L141)
 
 ### 3) 7×7 卷积核到 8×8 矩阵乘法的映射
 - 双精度张量核心一次处理 8×8×4 的矩阵乘加；
@@ -182,12 +182,12 @@ Acc --> Out["写回输出"]
 ```
 
 图表来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:103-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L103-L141)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:103-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L103-L141)
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:377-423](file://translation/ConvStencil_中文精细翻译.md#L377-L423)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
+- [translation/ConvStencil_中文精细翻译.md:377-423](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L377-L423)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-289](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L289)
 
 ### 4) 权重矩阵构造方法与查找表的使用
 - 权重矩阵构造：根据模板权重，按列生成下三角与上三角两套权重片段，确保 A、B 两部分在不同列上有不同的有效权重；
@@ -210,12 +210,12 @@ GPU->>GPU : 执行WMMA并累加
 ```
 
 图表来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:69-86](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L69-L86)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:69-86](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L69-L86)
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:498-537](file://translation/ConvStencil_中文精细翻译.md#L498-L537)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
+- [translation/ConvStencil_中文精细翻译.md:498-537](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L498-L537)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
 
 ### 5) 输入数据的组织方式与内存布局优化
 - 输入块按 block 划分，每个 block 负责一块输出区域；
@@ -234,11 +234,11 @@ MMA --> StoreOut["写回输出"]
 ```
 
 图表来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:291-306](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L291-L306)
 
 章节来源
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
 
 ### 6) 交互式演示辅助理解
 - 演示页面展示了 im2row 的冗余行如何被 A、B 两行覆盖；
@@ -246,7 +246,7 @@ MMA --> StoreOut["写回输出"]
 - 通过动画展示双重镶嵌的两步计算与合并过程。
 
 章节来源
-- [demos/convstencil_fig1_fig2_explainer_v3.html:141-187](file://demos/convstencil_fig1_fig2_explainer_v3.html#L141-L187)
+- [demos/convstencil_fig1_fig2_explainer_v3.html:141-187](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/demos/convstencil_fig1_fig2_explainer_v3.html#L141-L187)
 
 ## 依赖关系分析
 - 理论依赖：论文精译提供数学模型、复杂度分析与优化动机；
@@ -264,12 +264,12 @@ Demo --> Theory
 ```
 
 图表来源
-- [translation/ConvStencil_中文精细翻译.md:1-120](file://translation/ConvStencil_中文精细翻译.md#L1-L120)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:1-120](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L1-L120)
-- [experiments/no-overlap-vs-dual-tessellation/README.md:43-79](file://experiments/no-overlap-vs-dual-tessellation/README.md#L43-L79)
+- [translation/ConvStencil_中文精细翻译.md:1-120](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L1-L120)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:1-120](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L1-L120)
+- [experiments/no-overlap-vs-dual-tessellation/README.md:43-79](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L43-L79)
 
 章节来源
-- [experiments/no-overlap-vs-dual-tessellation/README.md:43-79](file://experiments/no-overlap-vs-dual-tessellation/README.md#L43-L79)
+- [experiments/no-overlap-vs-dual-tessellation/README.md:43-79](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L43-L79)
 
 ## 性能考量
 - 计算时间：受 WMMA 指令数量与张量核心频率影响；
@@ -279,8 +279,8 @@ Demo --> Theory
 - 实验结果显示，在固定规模下，无重叠方案未超过双重镶嵌基线，表明数据重排与计算组织的重要性。
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:178-222](file://translation/ConvStencil_中文精细翻译.md#L178-L222)
-- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:1-55](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
+- [translation/ConvStencil_中文精细翻译.md:178-222](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L178-L222)
+- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:1-55](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
 
 ## 故障排查指南
 - 编译与能力门：确认 FP64 8×8×4 WMMA 可用；
@@ -290,8 +290,8 @@ Demo --> Theory
 - 稳定性：多次运行取中位数，排除升频过渡等干扰。
 
 章节来源
-- [experiments/no-overlap-vs-dual-tessellation/README.md:17-41](file://experiments/no-overlap-vs-dual-tessellation/README.md#L17-L41)
-- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:16-39](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L16-L39)
+- [experiments/no-overlap-vs-dual-tessellation/README.md:17-41](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L17-L41)
+- [experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md:16-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L16-L39)
 
 ## 结论
 ConvStencil 通过将模板计算转换为张量核心友好的矩阵乘法，结合 stencil2row、双重镶嵌、查找表与脏数据填充，显著减少了数据冗余与实现开销，提升了整体吞吐。实验结果表明，在固定规模与硬件条件下，双重镶嵌优于无重叠方案，体现了数据重排与计算组织的关键作用。
@@ -302,6 +302,6 @@ ConvStencil 通过将模板计算转换为张量核心友好的矩阵乘法，�
 - 演示链接：通过交互页面直观理解 im2row 冗余与 stencil2row 重排。
 
 章节来源
-- [translation/ConvStencil_中文精细翻译.md:178-222](file://translation/ConvStencil_中文精细翻译.md#L178-L222)
-- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-306](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L306)
-- [demos/convstencil_fig1_fig2_explainer_v3.html:141-187](file://demos/convstencil_fig1_fig2_explainer_v3.html#L141-L187)
+- [translation/ConvStencil_中文精细翻译.md:178-222](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/translation/ConvStencil_中文精细翻译.md#L178-L222)
+- [experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu:268-306](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L268-L306)
+- [demos/convstencil_fig1_fig2_explainer_v3.html:141-187](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/demos/convstencil_fig1_fig2_explainer_v3.html#L141-L187)

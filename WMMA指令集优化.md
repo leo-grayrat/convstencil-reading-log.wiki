@@ -1,13 +1,13 @@
-# WMMA指令集优化
+﻿# WMMA指令集优化
 
 <cite>
 **本文引用的文件**
-- [wmma_probe.cu](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu)
-- [benchmark.cu](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
-- [benchmark_k8.cu](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
-- [README.md](file://experiments/no-overlap-vs-dual-tessellation/README.md)
-- [REPORT.md（RTX 5060 固定规模）](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
-- [REPORT.md（k=8 固定规模）](file://experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md)
+- [wmma_probe.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu)
+- [benchmark.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu)
+- [benchmark_k8.cu](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu)
+- [README.md](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md)
+- [REPORT.md（RTX 5060 固定规模）](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md)
+- [REPORT.md（k=8 固定规模）](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md)
 </cite>
 
 ## 目录
@@ -42,16 +42,16 @@ E --> C
 ```
 
 图表来源
-- [wmma_probe.cu:27-39](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
-- [benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
-- [benchmark_k8.cu:52-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
-- [README.md:1-102](file://experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
+- [wmma_probe.cu:27-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
+- [benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [benchmark_k8.cu:52-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
+- [README.md:1-102](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
 
 章节来源
-- [wmma_probe.cu:27-39](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
-- [benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
-- [benchmark_k8.cu:52-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
-- [README.md:1-102](file://experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
+- [wmma_probe.cu:27-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
+- [benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [benchmark_k8.cu:52-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
+- [README.md:1-102](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/README.md#L1-L102)
 
 ## 核心组件
 - WMMA 片段与算子
@@ -71,9 +71,9 @@ E --> C
   - 无重叠变体通过紧凑的连续 chunk 布局减少重复写入，降低共享内存压力。
 
 章节来源
-- [wmma_probe.cu:27-39](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
-- [benchmark.cu:54-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
-- [benchmark_k8.cu:43-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
+- [wmma_probe.cu:27-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
+- [benchmark.cu:54-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
+- [benchmark_k8.cu:43-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
 
 ## 架构总览
 下图展示了一个典型 warp 内 WMMA 计算流程：从共享内存装载输入片段，从常量内存装载权重片段，执行多次 mma_sync，最后写出结果。
@@ -97,8 +97,8 @@ T->>全局内存 : "store_matrix_sync 写出结果"
 ```
 
 图表来源
-- [benchmark.cu:88-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L88-L141)
-- [benchmark_k8.cu:85-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L85-L140)
+- [benchmark.cu:88-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L88-L141)
+- [benchmark_k8.cu:85-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L85-L140)
 
 ## 详细组件分析
 
@@ -120,10 +120,10 @@ Store --> End(["结束"])
 ```
 
 图表来源
-- [wmma_probe.cu:27-39](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
+- [wmma_probe.cu:27-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
 
 章节来源
-- [wmma_probe.cu:27-39](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
+- [wmma_probe.cu:27-39](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L27-L39)
 
 ### 组件B：k=7 双平面基线内核
 - 目标：实现 Box-2D49P 风格的卷积，使用双 plane 共享内存与 WMMA。
@@ -156,10 +156,10 @@ end
 ```
 
 图表来源
-- [benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
 
 章节来源
-- [benchmark.cu:63-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
+- [benchmark.cu:63-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L63-L141)
 
 ### 组件C：k=7 无重叠变体内核
 - 目标：使用紧凑的连续 chunk 布局，减少共享内存重复写入。
@@ -183,10 +183,10 @@ LoopCol --> |否| End["结束"]
 ```
 
 图表来源
-- [benchmark.cu:143-245](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L143-L245)
+- [benchmark.cu:143-245](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L143-L245)
 
 章节来源
-- [benchmark.cu:143-245](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L143-L245)
+- [benchmark.cu:143-245](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L143-L245)
 
 ### 组件D：k=8 双平面基线与无重叠内核
 - 目标：在 k=8 情况下比较论文式双平面与原始无重叠方案的差异。
@@ -216,12 +216,12 @@ K8_NoOverlap --> "使用" 常量内存 : "device_weight_matrices"
 ```
 
 图表来源
-- [benchmark_k8.cu:52-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
-- [benchmark_k8.cu:142-221](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L142-L221)
+- [benchmark_k8.cu:52-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
+- [benchmark_k8.cu:142-221](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L142-L221)
 
 章节来源
-- [benchmark_k8.cu:52-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
-- [benchmark_k8.cu:142-221](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L142-L221)
+- [benchmark_k8.cu:52-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L52-L140)
+- [benchmark_k8.cu:142-221](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L142-L221)
 
 ## 依赖关系分析
 - 常量内存依赖
@@ -247,12 +247,12 @@ KF --> TC["WMMA(Tensor Core)"]
 ```
 
 图表来源
-- [benchmark.cu:54-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
-- [benchmark_k8.cu:43-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
+- [benchmark.cu:54-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
+- [benchmark_k8.cu:43-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
 
 章节来源
-- [benchmark.cu:54-141](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
-- [benchmark_k8.cu:43-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
+- [benchmark.cu:54-141](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L141)
+- [benchmark_k8.cu:43-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L43-L140)
 
 ## 性能考量
 - 常量内存预加载权重
@@ -276,8 +276,8 @@ KF --> TC["WMMA(Tensor Core)"]
   - 差异主要来自共享内存重复写入与 block 覆盖效率。
 
 章节来源
-- [REPORT.md（RTX 5060 固定规模）:1-55](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
-- [REPORT.md（k=8 固定规模）:1-95](file://experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md#L1-L95)
+- [REPORT.md（RTX 5060 固定规模）:1-55](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
+- [REPORT.md（k=8 固定规模）:1-95](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md#L1-L95)
 
 ## 故障排查指南
 - 能力门失败
@@ -297,21 +297,21 @@ KF --> TC["WMMA(Tensor Core)"]
   - 使用 cudaFuncGetAttributes 查询寄存器占用，评估优化空间。
 
 章节来源
-- [wmma_probe.cu:43-99](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L43-L99)
-- [benchmark.cu:336-405](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L336-L405)
-- [benchmark_k8.cu:460-504](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L460-L504)
+- [wmma_probe.cu:43-99](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L43-L99)
+- [benchmark.cu:336-405](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L336-L405)
+- [benchmark_k8.cu:460-504](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark_k8.cu#L460-L504)
 
 ## 结论
 本仓库提供了完整的 FP64 WMMA 8x8x4 实现与实验，展示了常量内存预加载权重、共享内存布局优化与寄存器展开等关键技术。在 k=7 场景下，无重叠方案因额外 block 覆盖导致吞吐略低；在 k=8 场景下，无重叠方案凭借更少的共享内存重复写入与更高效的输出提交，达到略高于基线的吞吐。这些结果为后续 stencil 计算优化提供了可复用的范式与实证依据。
 
 ## 附录
 - 关键 API 使用路径
-  - wmma::fragment 声明与使用：[wmma_probe.cu:30-32](file://experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L30-L32)
-  - wmma::load_matrix_sync 调用：[benchmark.cu:92-101](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L92-L101)
-  - wmma::mma_sync 调用：[benchmark.cu:116-133](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L116-L133)
-  - wmma::store_matrix_sync 调用：[benchmark.cu:134-140](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L134-L140)
-  - 常量内存权重加载：[benchmark.cu:54-101](file://experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L101)
+  - wmma::fragment 声明与使用：[wmma_probe.cu:30-32](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/wmma_probe.cu#L30-L32)
+  - wmma::load_matrix_sync 调用：[benchmark.cu:92-101](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L92-L101)
+  - wmma::mma_sync 调用：[benchmark.cu:116-133](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L116-L133)
+  - wmma::store_matrix_sync 调用：[benchmark.cu:134-140](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L134-L140)
+  - 常量内存权重加载：[benchmark.cu:54-101](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/src/benchmark.cu#L54-L101)
 
 - 性能与资源报告
-  - RTX 5060 固定规模报告：[REPORT.md（RTX 5060 固定规模）:1-55](file://experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
-  - k=8 固定规模报告：[REPORT.md（k=8 固定规模）:1-95](file://experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md#L1-L95)
+  - RTX 5060 固定规模报告：[REPORT.md（RTX 5060 固定规模）:1-55](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/rtx5060-2026-08-20/REPORT.md#L1-L55)
+  - k=8 固定规模报告：[REPORT.md（k=8 固定规模）:1-95](https://github.com/leo-grayrat/convstencil-reading-log/blob/main/experiments/no-overlap-vs-dual-tessellation/results/k8-rtx5060-2026-08-20/REPORT.md#L1-L95)
